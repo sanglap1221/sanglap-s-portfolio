@@ -221,6 +221,11 @@ export const services: Service[] = [
   },
 ];
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   id: number;
   title: string;
@@ -232,6 +237,7 @@ export interface Project {
   isLive: boolean;
   whatILearned: string;
   liveLink?: string;
+  links?: ProjectLink[];
   screenshots?: string[];
   videoUrl?: string;
   githubLink?: string;
@@ -249,10 +255,11 @@ export const projects: Project[] = [
       "Astro Freelance is a comprehensive traditional Vedic and Bengali astrology software platform built with Python (FastAPI + Swiss Ephemeris / pyswisseph), Next.js (React), and Electron for desktop. It computes planetary coordinates, birth charts (Kundli), Dasha timelines, Gochara transits, and generates automated astrological reports with Playwright PDF rendering.",
     tech: ["Python", "FastAPI", "Next.js", "Electron", "MongoDB", "pyswisseph"],
     icon: "🪐",
-    isLive: false,
+    isLive: true,
     whatILearned:
       "Implemented complex astronomical mathematics from first principles using Swiss Ephemeris and engineered a multi-client architecture supporting both web and cross-platform desktop users.",
-    trustTag: "Web & Desktop",
+    trustTag: "Live • Web & Desktop",
+    liveLink: "https://sanglapastro.vercel.app/",
     githubLink: "https://github.com/sanglap1221/Astro_freelance.git",
   },
   {
@@ -269,6 +276,14 @@ export const projects: Project[] = [
     whatILearned:
       "How to ship and maintain a multi-app production system with shared backend APIs, real-time communication, payments/wallet logic, and Play Store release operations.",
     trustTag: "4 Production Apps",
+    liveLink: "https://ek-bhavishya.vercel.app/",
+    links: [
+      { label: "Website", url: "https://ek-bhavishya.vercel.app/" },
+      { label: "User App", url: "https://play.google.com/store/apps/details?id=com.ekbhavishya.user&hl=hi" },
+      { label: "Astrologer App", url: "https://play.google.com/store/apps/details?id=com.ekbhavishya.astrologer&hl=hi" },
+      { label: "Seller App", url: "https://play.google.com/store/apps/details?id=com.ekbhavishya.seller&hl=hi" },
+      { label: "Admin App", url: "https://play.google.com/store/apps/details?id=com.admin.admind3346123&hl=en_IN" },
+    ],
   },
   {
     id: 3,
